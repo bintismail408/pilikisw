@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Somo la Kiswahili: Nomino - Vipengele vya Maana, Aina na Mifano</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #fef9e4 0%, #fff5e6 100%);
+            color: #2d2f36;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffffdd;
+            backdrop-filter: blur(1px);
+            border-radius: 48px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #ffecb3;
+        }
+
+        header {
+            background: #8B5A2B;
+            background: linear-gradient(135deg, #a56b2f, #6e3b1c);
+            color: white;
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 0 #3e2a1f;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .sound-bar {
+            background: #f9e0a8;
+            padding: 12px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 2px solid #e2c28b;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-speaker {
+            background: #5d3a1a;
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .btn-speaker:hover {
+            background: #7e532c;
+            transform: scale(1.02);
+        }
+
+        .status-msg {
+            font-size: 0.9rem;
+            background: #2c2b26;
+            color: #ffeaac;
+            padding: 6px 14px;
+            border-radius: 30px;
+        }
+
+        main {
+            padding: 2rem 2rem 1.5rem;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border-left: 8px solid #c77e3a;
+            transition: all 0.2s;
+        }
+
+        .section-card h2 {
+            font-size: 1.9rem;
+            color: #6e3b1c;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px dashed #ffd58c;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-card h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0 0.7rem 0;
+            color: #9b5a2a;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .vipengele-box, .aina-box {
+            background: #fef7e9;
+            border-radius: 28px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .vipengele-box ul, .aina-box ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .vipengele-box li, .aina-box li {
+            margin: 10px 0;
+        }
+
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: #fffaf2;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .example-table th {
+            background: #dba559;
+            color: #2d2a1e;
+            padding: 12px;
+            font-size: 1.1rem;
+        }
+
+        .example-table td {
+            border: 1px solid #f0dbb4;
+            padding: 10px 12px;
+            vertical-align: top;
+        }
+
+        .example-table tr:nth-child(even) {
+            background: #fef5e6;
+        }
+
+        .maswali-box {
+            background: #e8f0e7;
+            border-left: 8px solid #4c7746;
+        }
+
+        .maswali-list {
+            list-style-type: none;
+            counter-reset: maswali-counter;
+        }
+
+        .maswali-list li {
+            counter-increment: maswali-counter;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            background: #ffffffc9;
+            padding: 12px 18px;
+            border-radius: 60px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        .maswali-list li::before {
+            content: counter(maswali-counter) ". ";
+            font-weight: bold;
+            background: #3d6b3a;
+            color: white;
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            margin-right: 12px;
+            font-size: 0.9rem;
+        }
+
+        .answer-btn {
+            background: #5d3a1a;
+            border: none;
+            color: white;
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .answer-btn:hover {
+            background: #8b5a2e;
+        }
+
+        .answer-text {
+            display: block;
+            margin-top: 8px;
+            margin-left: 45px;
+            background: #f3e5c9;
+            padding: 8px 12px;
+            border-radius: 28px;
+            font-size: 0.95rem;
+            color: #2e4a2c;
+            border-left: 4px solid #a96f34;
+        }
+
+        footer {
+            background: #f1e5d2;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.85rem;
+            color: #6b4c2c;
+            border-top: 1px solid #e2caa4;
+        }
+
+        @media (max-width: 700px) {
+            main {
+                padding: 1rem;
+            }
+            .section-card {
+                padding: 1rem;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+        hr {
+            margin: 1rem 0;
+            border: 1px solid #ffdeae;
+        }
+        .note {
+            background: #fffaee;
+            padding: 12px;
+            border-radius: 28px;
+            font-style: italic;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📖 Nomino: Vipengele vya Maana, Aina na Mifano</h1>
+        <p>ᜀ Somo la Kiswahili - Lugha yetu, Utamaduni wetu</p>
+    </header>
+
+    <div class="sound-bar">
+        <div class="audio-controls">
+            <button class="btn-speaker" id="speakAllBtn">🔊 Soma Somo Lote</button>
+            <button class="btn-speaker" id="speakDefinitionBtn">📖 Soma Ufafanuzi na Vipengele</button>
+            <button class="btn-speaker" id="speakExamplesBtn">📋 Soma Aina na Mifano</button>
+        </div>
+        <div class="status-msg" id="speechStatus">✅ Tayari kusoma kwa sauti</div>
+    </div>
+
+    <main>
+        <!-- SEHEMU YA MAANA NA VIPENGELE -->
+        <div class="section-card" id="sehemuMaana">
+            <h2>🔍 1. Vipengele vya Maana ya Nomino</h2>
+            <div class="grid-2col">
+                <div class="vipengele-box">
+                    <h3>📌 Maana ya Nomino</h3>
+                    <p><strong>Nomino</strong> ni vitenzi au maneno yanayotumika kutaja <strong>mtu, mahali, kitu, wazo au hali</strong>. Nomino hujibu maswali ya <em>nani?</em> au <em>nini?</em> katika sentensi.</p>
+                    <div class="note">💡 Mfano: <strong>Juma</strong> anasoma. (mtu) | <strong>Nairobi</strong> ni mji mkubwa. (mahali) | <strong>Upendo</strong> ni muhimu. (wazo)</div>
+                </div>
+                <div class="vipengele-box">
+                    <h3>🧩 Vipengele vya Maana vya Nomino</h3>
+                    <ul>
+                        <li><strong>Uhai / Uzima:</strong> Nomino zinaweza kuwa za viumbe hai (mtu, mnyama) au zisizo hai (meza, jiwe).</li>
+                        <li><strong>Umahali:</strong> Baadhi ya nomino huashiria eneo (shule, msikiti, darasa).</li>
+                        <li><strong>Udhahiri / Udhanifu:</strong> Nomino dhahiri (kiti hiki) au dhahiri kwa viambishi (ki- vi-).</li>
+                        <li><strong>Upekee / Ujumla:</strong> Nomino maalum (Fatuma, Tanzania) au nomino za kawaida (mwanafunzi, mji).</li>
+                        <li><strong>Udhahiri wa nafsi:</strong> Nomino inaweza kuwa na ngeli inayoonyesha nafsi, idadi, na umiliki.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEHEMU YA AINA ZA NOMINO NA MIFANO -->
+        <div class="section-card" id="sehemuAina">
+            <h2>🏷️ 2. Aina za Nomino na Mifano Thabiti</h2>
+            <div class="grid-2col">
+                <div class="aina-box">
+                    <h3>📂 Aina Kuu za Nomino</h3>
+                    <ul>
+                        <li><strong>Nomino za pekee (Proper nouns):</strong> Zinataja majina maalum ya watu, mahali au kitu kimoja. <br/> <em>Mfano: Ali, Kenya, Kilimanjaro, Korani.</em></li>
+                        <li><strong>Nomino za kawaida (Common nouns):</strong> Hurejelea aina au jamii ya vitu/ watu. <br/> <em>Mfano: mwalimu, gari, nyumba, mti.</em></li>
+                        <li><strong>Nomino dhahania (Abstract nouns):</strong> Huelezea hisia, hali, au dhana zisizogusika. <br/> <em>Mfano: upendo, uhodari, furaha, wivu.</em></li>
+                        <li><strong>Nomino za makusanyiko (Collective nouns):</strong> Hurejelea kundi au mkusanyiko. <br/> <em>Mfano: kundi (la watu), shamba (la miti), jeshi (la askari).</em></li>
+                        <li><strong>Nomino za vitendo (De-verbal nouns):</strong> Hutokana na vitenzi. <br/> <em>Mfano: kuimba → wimbo, kusoma → somo, kufundisha → mwalimu.</em></li>
+                    </ul>
+                </div>
+                <div class="aina-box">
+                    <h3>🗂️ Ngeli za Nomino (Muundo wa Kiaina)</h3>
+                    <p>Kiswahili nomino huainishwa kwa ngeli ambazo huathiri viambishi. Mifano ya ngeli:</p>
+                    <ul>
+                        <li><strong>A-WA:</strong> mtu / watu, mwalimu / walimu.</li>
+                        <li><strong>KI-VI:</strong> kitu / vitu, kiti / viti.</li>
+                        <li><strong>N-N:</strong> nyumba / nyumba, simu / simu.</li>
+                        <li><strong>JI-MA:</strong> jina / majina, tunda / matunda.</li>
+                        <li><strong>U-ZI:</strong> ufunguo / funguo, ukuta / kuta.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>📊 Jedwali la Mifano Kamili ya Aina za Nomino</h3>
+            <table class="example-table">
+                <thead>
+                    <tr><th>Aina ya Nomino</th><th>Ufafanuzi Mfupi</th><th>Mifano (Sentensi fupi)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Pekee</td><td>Jina maalum la kitu/ mtu/ mahali</td><td>Mwalimu <strong>Hamisi</strong> ni mgumu. | <strong>Mlima Kenya</strong> ni mrefu.</td></tr>
+                    <tr><td>Kawaida</td><td>Jina la kawaida la kitu, mtu au mahali</td><td><strong>Mbwa</strong> anabweka. | <strong>Samaki</strong> wako baharini.</td></tr>
+                    <tr><td>Dhahania</td><td>Hisia, hali, au wazo lisiloonekana</td><td><strong>Amani</strong> ni muhimu duniani. | Ana <strong>woga</strong> mwingi.</td></tr>
+                    <tr><td>Makusanyiko</td><td>Kundi au mkusanyiko wa vitu/viumbe</td><td><strong>Kundi</strong> la ndege lipo angani. | <strong>Rundo</strong> la mawe.</td></tr>
+                    <tr><td>Vitendo (Nje ya vitenzi)</td><td>Inayotokana na kitenzi</td><td><strong>Cheko</strong> lake linasikika. | <strong>Msomo</strong> huu ni mzuri.</td></tr>
+                </tbody>
+            </table>
+            <div class="note">✨ Kumbuka: Nomino pia huwa na vipashio vya ngeli (kiambishi awali) kama m-, wa-, ki-, vi-, n-, u-, ku- n.k.</div>
+        </div>
+
+        <!-- SEHEMU YA MASWALI MATANO (MASUALA) -->
+        <div class="section-card maswali-box" id="sehemuMaswali">
+            <h2>❓ 3. Maswali Matano ya Mazoezi - Nomino</h2>
+            <p><strong>Jibu maswali yafuatayo kuhusu vipengele vya maana, aina na mifano ya nomino. Bonyeza kitufe cha "Jibu" kuona jibu sahihi.</strong></p>
+            <ul class="maswali-list" id="maswaliList">
+                <!-- Maswali 5 yatajazwa na JS, lakini tutaweka maudhui ya HTML static pamoja na majibu kwa urahisi -->
+            </ul>
+            <!-- Tutaunda maswali kwa JS ili kuepuka kurudia, lakini tuweke backup html na JS: -->
+        </div>
+        <div style="text-align: center; margin: 15px 0;">
+            <button id="resetAnswersBtn" class="btn-speaker" style="background:#4f6d4a;">🔄 Funga Majibu Yote</button>
+        </div>
+    </main>
+    <footer>
+        © 2025 Somo la Kiswahili - Nomino: Vipengele, Aina na Mifano. Tuma sauti na ujifunze kwa urahisi.
+    </footer>
+</div>
+
+<script>
+    // Data ya maswali 5 juu ya mada hii
+    const maswaliData = [
+        {
+            swali: "Nomino ni nini? Eleza kwa kutoa vipengele viwili vya maana.",
+            jibu: "Nomino ni maneno yanayotaja mtu, mahali, kitu au wazo. Vipengele vya maana: Uhai (kiumbe hai/kisicho hai) na umahali (kuashiria eneo)."
+        },
+        {
+            swali: "Taja aina tano za nomino kwa mifano miwili kila aina (kwa jumla mifano 10).",
+            jibu: "1. Pekee (Ali, Tanzania)  2. Kawaida (meza, gari)  3. Dhahania (upendo, wivu)  4. Makusanyiko (kikundi, rundo)  5. Vitendo (cheko, somo)."
+        },
+        {
+            swali: "Toa mfano wa sentensi yenye nomino za kawaida na nomino za pekee, kisha eleza tofauti yake kimaana.",
+            jibu: "Sentensi: 'Mwalimu Juma anafundisha shule ya Kipata.' Nomino za kawaida: mwalimu, shule. Nomino pekee: Juma, Kipata. Tofauti: Pekee hutaja majina mahususi; kawaida hurejelea jamii/ kitu kwa ujumla."
+        },
+        {
+            swali: "Eleza kwa kifupi vipengele vya maana vya nomino 'uhai' na 'udhahiri' ukitoa mifano.",
+            jibu: "Uhai: Nomino hai (mtoto, simba) - zisizo hai (jiwe, kalamu). Udahiri: Nomino dhahiri (kiti hiki, watu hawa) – huashiria kitu kilicho karibu au kinachojulikana."
+        },
+        {
+            swali: "Kwa nini tunasema nomino za ngeli ya KI-VI ni tofauti na ngeli ya N-N? Toa mifano mitatu ya kila ngeli.",
+            jibu: "KI-VI: kitu/vitu, kiti/viti, kipande/vipande (kiambishi ki- umoja, vi- wingi). N-N: nyumba/nyumba, simu/simu, barua/barua (aina hii haina mabadiliko ya kiambishi awali)."
+        }
+    ];
+
+    const maswaliContainer = document.getElementById("maswaliList");
+    function buildMaswali() {
+        maswaliContainer.innerHTML = "";
+        maswaliData.forEach((item, idx) => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <strong>${item.swali}</strong>
+                <button class="answer-btn" data-qidx="${idx}">🔍 Jibu</button>
+                <div class="answer-text" id="answer-${idx}" style="display: none;">${item.jibu}</div>
+            `;
+            maswaliContainer.appendChild(li);
+        });
+        // attach events after building
+        document.querySelectorAll('.answer-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = btn.getAttribute('data-qidx');
+                const answerDiv = document.getElementById(`answer-${idx}`);
+                if (answerDiv.style.display === 'none' || answerDiv.style.display === '') {
+                    answerDiv.style.display = 'block';
+                    btn.textContent = '🙈 Ficha Jibu';
+                } else {
+                    answerDiv.style.display = 'none';
+                    btn.textContent = '🔍 Jibu';
+                }
+            });
+        });
+    }
+
+    // Reset all answers
+    function resetAllAnswers() {
+        for(let i=0; i<maswaliData.length; i++) {
+            const ansDiv = document.getElementById(`answer-${i}`);
+            if(ansDiv) ansDiv.style.display = 'none';
+            const btn = document.querySelector(`.answer-btn[data-qidx="${i}"]`);
+            if(btn) btn.textContent = '🔍 Jibu';
+        }
+    }
+
+    // ------------- Sauti: Web Speech API --------------
+    let speechSynth = window.speechSynthesis;
+    let speaking = false;
+
+    function speakText(text, onEndCallback) {
+        if (!window.speechSynthesis) {
+            document.getElementById("speechStatus").innerText = "⚠️ Kivinjari chako hakitegemezi sauti.";
+            return;
+        }
+        speechSynth.cancel(); // kusimamisha chochote kinachoendelea
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "sw-TZ"; // kiswahili (Tanzania/Kenya)
+        utterance.rate = 0.9;
+        utterance.pitch = 1.0;
+        utterance.volume = 1;
+        utterance.onstart = () => {
+            document.getElementById("speechStatus").innerText = "🔊 Inasoma...";
+        };
+        utterance.onend = () => {
+            document.getElementById("speechStatus").innerText = "✅ Sauti imekamilika.";
+            if (onEndCallback) onEndCallback();
+        };
+        utterance.onerror = (e) => {
+            console.error(e);
+            document.getElementById("speechStatus").innerText = "❌ Hitilafu ya sauti.";
+        };
+        speechSynth.speak(utterance);
+    }
+
+    function getFullLessonText() {
+        // Kukusanya maudhui yote muhimu kwa sauti
+        const maanaText = document.querySelector("#sehemuMaana .vipengele-box")?.innerText || "";
+        const vipengeleList = document.querySelector("#sehemuMaana .grid-2col .vipengele-box ul")?.innerText || "";
+        const ainaText = document.querySelector("#sehemuAina .aina-box:first-child ul")?.innerText || "";
+        const ngeliText = document.querySelector("#sehemuAina .aina-box:last-child ul")?.innerText || "";
+        const jedwaliText = "Jedwali la mifano ya nomino: Aina pekee, kawaida, dhahania, makusanyiko na vitendo. " + 
+            Array.from(document.querySelectorAll(".example-table tbody tr")).map(row => row.innerText).join(". ");
+        const maswaliSoma = "Maswali matano ya mazoezi: " + maswaliData.map((q,idx)=> `Swali ${idx+1}: ${q.swali}`).join(". ");
+        return `Somo la Kiswahili: Nomino. ${maanaText} ${vipengeleList} Aina za nomino: ${ainaText} Ngeli za Kiswahili: ${ngeliText}. ${jedwaliText}. ${maswaliSoma}. Nakushukuru kwa kusikiliza.`;
+    }
+
+    function speakDefinitionOnly() {
+        let defText = document.querySelector("#sehemuMaana .vipengele-box p")?.innerText || "";
+        const vipengeleDef = document.querySelector("#sehemuMaana .vipengele-box ul")?.innerText || "";
+        speakText(`Ufafanuzi wa nomino: ${defText}. Vipengele vya maana: ${vipengeleDef}`);
+    }
+
+    function speakAinaMifano() {
+        let ainaMfanoText = "";
+        const ainaItems = document.querySelectorAll("#sehemuAina .aina-box:first-child ul li");
+        ainaItems.forEach(li => { ainaMfanoText += li.innerText + ". "; });
+        const ngeliItems = document.querySelectorAll("#sehemuAina .aina-box:last-child ul li");
+        ngeliItems.forEach(li => { ainaMfanoText += li.innerText + ". "; });
+        const tableRows = document.querySelectorAll(".example-table tbody tr");
+        let tableText = "Jedwali la mifano: ";
+        tableRows.forEach(row => { tableText += row.innerText + ". "; });
+        speakText(`Aina za nomino na mifano: ${ainaMfanoText} ${tableText}`);
+    }
+
+    // Attach listeners
+    document.getElementById("speakAllBtn").addEventListener("click", () => {
+        speakText(getFullLessonText());
+    });
+    document.getElementById("speakDefinitionBtn").addEventListener("click", () => {
+        speakDefinitionOnly();
+    });
+    document.getElementById("speakExamplesBtn").addEventListener("click", () => {
+        speakAinaMifano();
+    });
+    document.getElementById("resetAnswersBtn").addEventListener("click", resetAllAnswers);
+
+    // Build maswali on page load
+    buildMaswali();
+
+    // Prevent duplicate synthesis when fast clicking
+    window.addEventListener('beforeunload', ()=>{
+        if(speechSynth) speechSynth.cancel();
+    });
+    
+    // Additional: fix for Chrome speech cancel issue on page
+    if (speechSynth) {
+        // hack to warm up speech
+        const dummy = new SpeechSynthesisUtterance("");
+        speechSynth.speak(dummy);
+        speechSynth.cancel();
+    }
+
+    // show that we are ready
+    console.log("Somo la nomino limepakiwa kamili");
+</script>
+</body>
+</html>
